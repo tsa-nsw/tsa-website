@@ -188,7 +188,11 @@ svg { display: block; }
 .hero-welcome span { display: block; font-weight: 500; }
 .hero-h1 { font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -.01em; }
 .page-hero-lead { margin-top: 18px; max-width: 46em; color: var(--hero-text); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; }
-.underline { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: rgba(185, 194, 224, .75); }
+/* Drawn as a background so it can animate (see MOTION below) */
+.underline {
+  background: linear-gradient(rgba(185, 194, 224, .75), rgba(185, 194, 224, .75)) 0 100% / 100% 3px no-repeat;
+  padding-bottom: 2px;
+}
 
 .strip { position: relative; background: var(--taupe-strong); color: var(--cream); }
 .strip-inner {
@@ -509,6 +513,8 @@ svg { display: block; }
   padding-bottom: 3px;
 }
 .page-home .brush { animation: grow-x .6s ease-out 1.2s both; }
+@keyframes grow-x-3 { from { background-size: 0 3px; } to { background-size: 100% 3px; } }
+.underline { animation: grow-x-3 .7s cubic-bezier(.65, 0, .35, 1) .6s both; }
 
 /* Scroll arrow keeps gently bobbing */
 .home-arrow { transition: background-color .2s; }

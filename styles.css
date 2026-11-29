@@ -452,3 +452,195 @@ svg { display: block; }
   .footer-sponsors { flex-direction: column; align-items: flex-start; }
   .footer-title { text-align: left; border-right: 0; padding-right: 0; }
 }
+
+/* =========================================================
+   MOTION
+   Load animations, scroll reveals and hover effects.
+   Everything is switched off for people who ask for reduced motion
+   (see the end of this file).
+   ========================================================= */
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-32px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow-x { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-14px, 12px); } }
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); }
+  70%  { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* ---------- Home: everything drops in from the top, in reading order ---------- */
+.page-home .site-header { animation: drop-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+.page-home .home-logo,
+.page-home .home-title-main,
+.page-home .home-title-sub,
+.page-home .home-tagline,
+.page-home .home-arrow,
+.page-home .home-h2,
+.page-home #social-links li,
+.page-home .event,
+.page-home .site-footer { animation: drop-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.page-home .home-logo       { animation-delay: .15s; }
+.page-home .home-title-main { animation-delay: .3s; }
+.page-home .home-title-sub  { animation-delay: .42s; }
+.page-home .home-tagline    { animation-delay: .56s; }
+.page-home .home-arrow      { animation-delay: .7s; }
+.page-home #social .home-h2 { animation-delay: .84s; }
+.page-home #social-links li:nth-child(1) { animation-delay: .96s; }
+.page-home #social-links li:nth-child(2) { animation-delay: 1.06s; }
+.page-home #social-links li:nth-child(3) { animation-delay: 1.16s; }
+.page-home #social-links li:nth-child(n+4) { animation-delay: 1.26s; }
+.page-home .home-events .home-h2 { animation-delay: 1.3s; }
+.page-home .event:nth-child(1) { animation-delay: 1.42s; }
+.page-home .event:nth-child(2) { animation-delay: 1.54s; }
+.page-home .event:nth-child(n+3) { animation-delay: 1.66s; }
+.page-home .site-footer { animation-delay: 1.4s; }
+
+/* "You" gets its underline drawn in */
+.brush {
+  text-decoration: none;
+  background: linear-gradient(rgba(253, 252, 240, .9), rgba(253, 252, 240, .9)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 3px;
+}
+.page-home .brush { animation: grow-x .6s ease-out 1.2s both; }
+
+/* Scroll arrow keeps gently bobbing */
+.home-arrow { transition: background-color .2s; }
+.home-arrow:hover { background-color: rgba(253, 252, 240, .12); }
+.home-arrow svg { animation: nudge 2s ease-in-out 1.6s infinite; }
+
+.home-logo { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.home-logo:hover { transform: scale(1.05) rotate(-3deg); }
+
+/* ---------- Inner pages: hero drops in on load ---------- */
+.page-hero-inner > *,
+.election > * { animation: drop-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.page-hero-inner > :nth-child(1), .election > :nth-child(1) { animation-delay: .05s; }
+.page-hero-inner > :nth-child(2), .election > :nth-child(2) { animation-delay: .17s; }
+.page-hero-inner > :nth-child(3), .election > :nth-child(3) { animation-delay: .29s; }
+.page-hero-inner > :nth-child(4), .election > :nth-child(4) { animation-delay: .41s; }
+.page-hero-inner > :nth-child(n+5), .election > :nth-child(n+5) { animation-delay: .53s; }
+.strip-inner { animation: slide-in-left .7s cubic-bezier(.2, .7, .2, 1) .45s both; }
+.page-hero::before { animation: fade-in 1s ease both, float 12s ease-in-out 1s infinite; }
+
+/* Contact page: each line drops in, then the society emails */
+.contact > * { animation: drop-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.contact > :nth-child(2) { animation-name: grow-y; transform-origin: top; animation-delay: .15s; }
+.contact > :nth-child(3) { animation-delay: .3s; }
+.contact > :nth-child(4) { animation-delay: .42s; }
+.contact > :nth-child(5) { animation-delay: .56s; }
+.contact > :nth-child(6) { animation: none; }
+.contact-grid li { animation: drop-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.contact-grid li:nth-child(1) { animation-delay: .7s; }
+.contact-grid li:nth-child(2) { animation-delay: .8s; }
+.contact-grid li:nth-child(3) { animation-delay: .9s; }
+.contact-grid li:nth-child(n+4) { animation-delay: 1s; }
+
+/* ---------- Scroll reveal (classes added by script.js) ---------- */
+.reveal {
+  opacity: 0; transform: translateY(26px) scale(.98);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Header ---------- */
+.site-header { transition: box-shadow .3s ease; }
+.site-header.scrolled { box-shadow: 0 6px 20px -10px rgba(0, 36, 126, .35); }
+
+@media (min-width: 900px) {
+  .nav-links a { position: relative; transition: color .2s; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px;
+    background: var(--navy); border-radius: 2px;
+    transform: scaleX(0); transform-origin: right; transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+  }
+  .nav-links a:hover { text-decoration: none; }
+  .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+}
+@media (max-width: 899px) {
+  .nav-links.open { animation: fade-in .2s ease both; }
+  .nav-links.open li { animation: drop-in .35s cubic-bezier(.2, .7, .2, 1) both; }
+  .nav-links.open li:nth-child(2) { animation-delay: .04s; }
+  .nav-links.open li:nth-child(3) { animation-delay: .08s; }
+  .nav-links.open li:nth-child(4) { animation-delay: .12s; }
+  .nav-links.open li:nth-child(5) { animation-delay: .16s; }
+  .nav-links.open li:nth-child(6) { animation-delay: .2s; }
+  .nav-links a { transition: padding-left .2s, color .2s; }
+  .nav-links a:hover { padding-left: 8px; }
+}
+
+/* ---------- Buttons ---------- */
+.pill, .btn-light, .btn-outline, .btn-vote, .btn-outline-light, .ways a {
+  transition: background-color .2s, color .2s, transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .2s;
+}
+.pill:hover, .btn-light:hover, .btn-outline:hover, .btn-outline-light:hover, .ways a:hover {
+  transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(0, 36, 126, .45);
+}
+.pill:active, .btn-light:active, .btn-outline:active, .btn-vote:active, .btn-outline-light:active, .ways a:active { transform: translateY(0) scale(.97); }
+.btn-light svg, .btn-outline svg { transition: transform .2s; }
+.btn-light:hover svg, .btn-outline:hover svg { transform: translateX(3px); }
+.btn-vote { animation: pulse-ring 2.2s ease-out 1.2s infinite; }
+.btn-vote:hover { transform: translateY(-3px) scale(1.04); animation-play-state: paused; }
+
+/* ---------- Cards ---------- */
+.icon-card, .member, .society, .apply-card, .tier, .umbrella, .callout, .doc-card,
+.partner-box, .cta, .note, .map-note, .nonmember, .endorsed-bar {
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, border-color .3s ease, background-color .3s ease;
+}
+.icon-card:hover, .member:hover, .society:hover, .apply-card:hover, .tier:hover {
+  transform: translateY(-6px); box-shadow: 0 18px 34px -16px rgba(0, 36, 126, .38);
+}
+.icon-card:hover, .member-exec:hover, .member-rep:hover, .society:hover, .apply-card:hover { border-color: #c3c8de; }
+.umbrella:hover, .callout:hover, .doc-card:hover, .partner-box:hover, .endorsed-bar:hover {
+  transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgba(0, 36, 126, .55);
+}
+.cta:hover, .note:hover, .map-note:hover, .nonmember:hover { transform: translateY(-2px); }
+.society:hover { background-color: var(--white); }
+.society strong { transition: letter-spacing .3s; }
+.society:hover strong { letter-spacing: .04em; }
+
+.icon-tile, .umbrella-icon { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), background-color .3s; }
+.icon-card:hover .icon-tile,
+.umbrella:hover .umbrella-icon, .callout:hover .umbrella-icon, .doc-card:hover .umbrella-icon,
+.partner-benefits li:hover .icon-tile { transform: rotate(-8deg) scale(1.12); }
+
+.member-exec::before { transition: height .3s ease; }
+.member-exec:hover::before { height: 7px; }
+.member-working:hover { border-color: #c3c8de; border-left-color: var(--navy); }
+.role-badge, .code-badge { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.member:hover .role-badge, .member:hover .code-badge { transform: scale(1.06); }
+
+.apply-bottom { transition: background-color .3s; }
+.apply-card:hover .apply-bottom { background-color: #eceadc; }
+
+.steps li::before { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), background-color .3s; }
+.steps li:hover::before { transform: scale(1.18); background: var(--indigo); }
+
+.tier-perks svg { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), background-color .3s; }
+.tier:hover .tier-perks svg { transform: scale(1.12); background: #dfe3f0; }
+
+.org-table > div { transition: padding-left .25s ease; }
+.org-table > div:hover { padding-left: 8px; }
+
+.contact-grid img { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.contact-grid li:hover img { transform: scale(1.12) rotate(-4deg); }
+
+/* ---------- Footer ---------- */
+.sponsor-logos img, .footer-endorse img { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.sponsor-logos img:hover, .footer-endorse img:hover { transform: scale(1.08); }
+
+/* ---------- Reduced motion: turn it all off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

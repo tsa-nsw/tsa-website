@@ -235,6 +235,54 @@ function setupNav() {
   window.matchMedia("(min-width: 900px)").addEventListener("change", close);
 }
 
+// ---------- Scroll reveal (inner pages) ----------
+// Cards fade up as they scroll into view, one after another within each group.
+// The home page has its own top-down load animation in styles.css instead.
+const REVEAL = [
+  ".block-h2", ".body-blue", ".icon-card", ".umbrella", ".society", ".nonmember", ".endorsed-bar",
+  ".org-table", ".group-label", ".member", ".doc-card", ".callout", ".apply-card", ".note",
+  ".steps li", ".partner-box", ".partner-benefits li", ".map-note", ".tier", ".cta",
+].join(",");
+
+function setupReveal() {
+  if (document.body.classList.contains("page-home")) return;
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("is-visible");
+      io.unobserve(el);
+      // Once shown, drop the reveal classes so hover effects run without the stagger delay.
+      const done = (e) => {
+        if (e.target !== el) return;
+        el.removeEventListener("transitionend", done);
+        el.classList.remove("reveal", "is-visible");
+        el.style.removeProperty("--i");
+      };
+      el.addEventListener("transitionend", done);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
+
+  document.querySelectorAll(REVEAL).forEach((el) => {
+    const group = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
+    el.style.setProperty("--i", Math.min(group.indexOf(el), 6));
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+}
+
+// ---------- Header shadow once the page scrolls ----------
+function setupHeaderShadow() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = () => header.classList.toggle("scrolled", window.scrollY > 4);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
 renderEmails();
 renderSocials();
 renderEvents();
@@ -246,3 +294,5 @@ renderTiers();
 renderContact();
 renderFooter();
 setupNav();
+setupReveal();
+setupHeaderShadow();

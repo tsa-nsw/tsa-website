@@ -650,8 +650,8 @@ svg { display: block; }
 .org-table > div { transition: padding-left .25s ease; }
 .org-table > div:hover { padding-left: 8px; }
 
-.contact-grid img { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
-.contact-grid li:hover img { transform: scale(1.12) rotate(-4deg); }
+.contact-grid img { transition: transform .3s ease; }
+.contact-grid li:hover img { transform: scale(1.2); }
 
 /* ---------- Footer ---------- */
 .sponsor-logos img, .footer-endorse img { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }

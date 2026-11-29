@@ -21,7 +21,7 @@ const SITE = {
  * Set show: false to hide it once voting closes.
  */
 const ELECTION = {
-  show: true,
+  show: false,
   title: "2027 Executive Committee Election",
   tagline: "The future of TSA NSW is in your hands!",
   voteUrl: "https://forms.gle/cgTzBy4YGUPxhZFy8",

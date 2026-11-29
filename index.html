@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thai Students in NSW</title>
+  <meta name="description" content="Thai Students Association of New South Wales. Powered by Thai Students, Driven by You.">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Sans+Thai+Looped:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="nav-brand" href="index.html"><img src="images/favicon-32.png" alt="" width="28" height="28"><span>TSA NSW</span></a>
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+        <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Main">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html" aria-current="page">Thai Students in NSW</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="committee.html">Committee</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="partnershipsponsorship.html">Partnership&amp;Sponsorship</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero">
+      <img class="home-logo" src="images/tsa-logo-white.png" alt="TSA NSW elephant logo" width="480" height="471">
+      <h1 class="home-title">
+        <span class="home-title-main">Thai Students Association</span>
+        <span class="home-title-sub">of New South Wales</span>
+      </h1>
+      <p class="home-tagline">
+        Powered by Thai Students,<br>
+        <strong>Driven by <span class="brush">You</span></strong>
+      </p>
+      <a class="home-arrow" href="#social">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+        <span class="sr-only">Scroll to our social media links</span>
+      </a>
+    </section>
+
+    <section id="social" class="home-block">
+      <h2 class="home-h2">Our Social Media Links</h2>
+      <ul id="social-links" class="pill-list">
+        <!-- Rendered from data.js -->
+      </ul>
+    </section>
+
+    <section id="events" class="home-block home-events" hidden>
+      <h2 class="home-h2">Our Events</h2>
+      <div id="events-list" class="events"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-sponsors">
+        <p class="footer-title"><em>TSA NSW</em> <strong>Principal Sponsors</strong></p>
+        <ul id="footer-sponsors" class="sponsor-logos"></ul>
+      </div>
+      <div class="footer-endorse">
+        <img id="footer-seal" src="images/consulate-seal.png" alt="Seal of the Royal Thai Consulate-General, Sydney" width="175" height="230" loading="lazy">
+        <p>Endorsed and supported by <strong id="footer-endorser">the Royal Thai Consulate-General, Sydney</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

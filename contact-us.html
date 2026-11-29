@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Thai Students in NSW</title>
+  <meta name="description" content="Get in touch with TSA NSW for general enquiries and collaborations.">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Sans+Thai+Looped:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="nav-brand" href="index.html"><img src="images/favicon-32.png" alt="" width="28" height="28"><span>TSA NSW</span></a>
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+        <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Main">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Thai Students in NSW</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="committee.html">Committee</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="partnershipsponsorship.html">Partnership&amp;Sponsorship</a></li>
+          <li><a href="contact-us.html" aria-current="page">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="contact">
+    <h1 class="contact-title">Get in Touch</h1>
+    <span class="contact-rule" aria-hidden="true"></span>
+    <p class="contact-sub">for general enquiries and collaborations</p>
+    <p class="contact-email"><a href="mailto:contact@thaistudentsnsw.au" data-email="text">contact@thaistudentsnsw.au</a></p>
+
+    <p class="contact-uni">For university-specific enquiries, please reach out to your respective Thai student society.</p>
+    <ul id="contact-societies" class="contact-grid"><!-- Rendered from data.js --></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-sponsors">
+        <p class="footer-title"><em>TSA NSW</em> <strong>Principal Sponsors</strong></p>
+        <ul id="footer-sponsors" class="sponsor-logos"></ul>
+      </div>
+      <div class="footer-endorse">
+        <img id="footer-seal" src="images/consulate-seal.png" alt="Seal of the Royal Thai Consulate-General, Sydney" width="175" height="230" loading="lazy">
+        <p>Endorsed and supported by <strong id="footer-endorser">the Royal Thai Consulate-General, Sydney</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

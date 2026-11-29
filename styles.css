@@ -516,6 +516,21 @@ svg { display: block; }
 @keyframes grow-x-3 { from { background-size: 0 3px; } to { background-size: 100% 3px; } }
 .underline { animation: grow-x-3 .7s cubic-bezier(.65, 0, .35, 1) .6s both; }
 
+/* Faint TSA logo on the right of the About hero */
+.hero-watermark {
+  position: absolute; right: max(var(--gutter), calc((100% - var(--wrap)) / 2 - 40px)); top: calc(50% - 24px);
+  width: clamp(200px, 28vw, 400px); opacity: .12; transform: translateY(-50%);
+  pointer-events: none; user-select: none;
+  animation: watermark-in 1.2s cubic-bezier(.2, .7, .2, 1) .3s both;
+}
+@keyframes watermark-in {
+  from { opacity: 0; transform: translateY(calc(-50% - 40px)) rotate(-6deg); }
+  to   { opacity: .12; transform: translateY(-50%); }
+}
+@media (max-width: 680px) {
+  .hero-watermark { width: 170px; right: -30px; top: 30%; }
+}
+
 /* Scroll arrow keeps gently bobbing */
 .home-arrow { transition: background-color .2s; }
 .home-arrow:hover { background-color: rgba(253, 252, 240, .12); }

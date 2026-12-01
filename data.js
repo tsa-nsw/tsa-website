@@ -99,8 +99,8 @@ const CONTACT_ORDER = ["MQ", "UNSW", "USyd", "UTS"];
 /* ---------- About page facts ---------- */
 const ORG = {
   umbrellaMeta: "Umbrella body · 350+ active members · S1/2026",
-  nonMemberPartnersLabel: "Non-member partners 2025",
-  nonMemberPartners: ["University of Melbourne", "University of Queensland"],
+  nonMemberPartnersLabel: "Non-member partners 2026",
+  nonMemberPartners: ["University of Queensland", "Australian National University"],
   registeredName: "Thai Students Association of New South Wales Inc.",
   incorporationNumber: "INC 2600396",
   abn: "75 843 675 426",

@@ -213,6 +213,56 @@ function renderFooter() {
   if (en) en.textContent = ENDORSEMENT.name;
 }
 
+// ---------- Membership: Thai Foodie Map ----------
+// Leaflet (free, OpenStreetMap tiles, no API key) is only downloaded when the
+// page has a map and data.js lists at least one restaurant.
+const LEAFLET = {
+  css: ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="],
+  js: ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="],
+};
+
+function renderMap() {
+  const wrap = $("thai-eats");
+  const el = $("thai-eats-map");
+  if (!wrap || !el || typeof RESTAURANTS === "undefined") return;
+
+  const places = RESTAURANTS.map((r) => {
+    const [lat, lng] = String(r.coords ?? "").split(",").map(Number);
+    return { ...r, lat, lng };
+  }).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lng));
+  if (!places.length) return;
+  wrap.hidden = false;
+
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  [css.href, css.integrity] = LEAFLET.css;
+  css.crossOrigin = "";
+  document.head.append(css);
+
+  const js = document.createElement("script");
+  [js.src, js.integrity] = LEAFLET.js;
+  js.crossOrigin = "";
+  js.onload = () => {
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    const pins = places.map((r) => {
+      const directions = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
+      return L.marker([r.lat, r.lng], { title: r.name }).addTo(map).bindPopup(`
+        <strong class="map-pop-name">${esc(r.name)}</strong>
+        ${r.address ? `<span class="map-pop-addr">${esc(r.address)}</span>` : ""}
+        ${r.deal ? `<span class="map-pop-deal">${esc(r.deal)}</span>` : ""}
+        <a href="${esc(directions)}" target="_blank" rel="noopener">Get directions</a>`);
+    });
+    if (pins.length === 1) map.setView(pins[0].getLatLng(), 15);
+    else map.fitBounds(L.featureGroup(pins).getBounds(), { padding: [40, 40] });
+  };
+  js.onerror = () => { wrap.hidden = true; };
+  document.head.append(js);
+}
+
 // ---------- Mobile nav ----------
 function setupNav() {
   const toggle = document.querySelector(".nav-toggle");
@@ -292,6 +342,7 @@ renderAbout();
 renderApply();
 renderTiers();
 renderContact();
+renderMap();
 renderFooter();
 setupNav();
 setupReveal();

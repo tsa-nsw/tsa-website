@@ -360,6 +360,16 @@ svg { display: block; }
 .partner-benefits p { color: var(--taupe-text); font-size: 15px; }
 .map-note { display: flex; align-items: center; gap: 14px; margin: 16px 26px 24px; background: #ecebe5; border-radius: 12px; padding: 14px 18px; font-size: 16px; }
 .map-note p { flex: 1; }
+.map-card { margin-top: 28px; }
+.map-card-h { font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: var(--navy); }
+.map-card .body-muted { margin-top: 6px; }
+.map-frame { height: clamp(320px, 55vh, 480px); margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: relative; z-index: 0; }
+.map-frame .leaflet-popup-content { font-family: var(--font-ui); font-size: 15px; line-height: 1.5; margin: 12px 16px; }
+.map-frame .leaflet-popup-content > * { display: block; }
+.map-pop-name { color: var(--navy); font-size: 16px; }
+.map-pop-addr { color: var(--taupe-text); }
+.map-pop-deal { color: var(--navy); font-weight: 600; margin-top: 4px; }
+.map-frame .leaflet-popup-content a { margin-top: 6px; color: var(--navy); font-weight: 600; }
 .date-badge { flex: none; background: var(--navy); color: var(--white); border-radius: 6px; padding: 3px 12px; font-weight: 700; font-size: 14px; letter-spacing: .08em; }
 
 .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; align-items: stretch; }

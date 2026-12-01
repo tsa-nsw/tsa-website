@@ -44,6 +44,30 @@ const ELECTION = {
 const EVENTS = [];
 
 /*
+ * THAI FOODIE MAP (Membership page)
+ * Partner restaurants for the Thai Foodie Pass, shown as pins on a map.
+ * The map stays hidden until at least one restaurant is listed.
+ *
+ * To get coords: open Google Maps, right-click the restaurant, then click the
+ * numbers at the top of the menu (e.g. -33.8798, 151.2041) to copy them, and
+ * paste them between the quotes.
+ * Example entry:
+ * {
+ *   name: "Example Thai Kitchen",
+ *   coords: "-33.8798, 151.2041",
+ *   address: "123 George St, Haymarket",   // optional
+ *   deal: "10% off food and drinks",        // optional
+ * },
+ */
+const RESTAURANTS = [
+  {
+    name: "Chapayom",
+    coords: "-33.8759, 151.2059",
+    address: "551 George St, Sydney NSW 2000",
+  },
+];
+
+/*
  * COMMITTEE (Committee page)
  * thai: name in Thai script. name: name in English. role: position.
  * The first executive is shown with a filled (dark) role badge.

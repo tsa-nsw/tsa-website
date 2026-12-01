@@ -48,31 +48,32 @@ const EVENTS = [];
  * thai: name in Thai script. name: name in English. role: position.
  * The first executive is shown with a filled (dark) role badge.
  */
-const COMMITTEE_YEAR = "2026";
+const COMMITTEE_YEAR = "2027";
 
+// Placeholders ("To be announced") are positions not yet confirmed.
 const EXECUTIVES = [
-  { thai: "กฤษณ์ พรหมโรกุล",        name: "Krit Promrokul",           role: "President of TSA NSW" },
-  { thai: "ศุภิสรา งามประเสริฐพงศ์",   name: "Supisara Ngamprasertpong", role: "Vice-President (Finance & Operations)" },
-  { thai: "ฉัฐวีณ์ นันทวิมลชัย",        name: "Chatawee Nanvimolchai",    role: "Vice-President (Student Experience)" },
-  { thai: "ณหทัย อนุภาพพันธ์",        name: "Nahatai Anupapphan",       role: "Vice-President (Academic & Career)" },
+  { thai: "นรภัทร กิตติวิเศษ",          name: "Norapat Kittivises",        role: "President of TSA NSW" },
+  { thai: "ณภัทร ยงศิริชัยสกุล",         name: "Napat Yongsirichaisakul",   role: "Vice-President (Student Experience)" },
+  { thai: "จิรวรรณ ศิริขันธ์ เพเดอร์เซน",  name: "Jirawan Sirikhan Pedersen", role: "Vice-President (Internal Operations)" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "Vice-President (Academic & Career)" },
 ];
 
 const WORKING_GROUP = [
-  { thai: "อภิชญา ทองดีเลิศ",         name: "Apichaya Thongdeelert",    role: "General Secretary" },
-  { thai: "เฌอฟ้า เลิศลาภวสิน",       name: "Cherfah Lertlarpwasin",    role: "External Relations Director" },
-  { thai: "ณภัทร สยุมภูรจินันท์",       name: "Napat Sayumpoorujinant",   role: "Financial Director" },
-  { thai: "ปีย์ จารุศร",               name: "Piya Charusorn",           role: "Legal Director" },
-  { thai: "ชัญญา ลิ้มสถิรานันท์",       name: "Chanya Limsathiranan",     role: "Event Director" },
-  { thai: "อภิสรา สีเพชรเหลือง",       name: "Apisara Siphetlueang",     role: "Academic Director" },
-  { thai: "ภัทรนันท์ อนุชาติชัยกุล",     name: "Pataranunt Anuchartchaikul", role: "Marketing Director" },
-  { thai: "สายดนตรี บุญรัชต์",         name: "Saidontree Boonyarud",     role: "Communication Director" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "General Secretary" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "External Relations Director" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "Financial Director" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "Legal Director" },
+  { thai: "ศรัณย์ วงศ์สาริยวาณิช",       name: "Saran Wongsariyawanich",    role: "Event Director" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "Academic Director" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "Marketing Director" },
+  { thai: "รอประกาศ",                   name: "To be announced",          role: "Communication Director" },
 ];
 
 const UNI_REPS = [
-  { code: "MQ",   thai: "ณภัทร วรวงศ์",         name: "Napat Woarawong",      role: "President, Macquarie University Thai Society (MQ Thai)" },
-  { code: "UNSW", thai: "ปีย์ จารุศร",           name: "Piya Charusorn",       role: "President, Thai Students Society of UNSW (TSS UNSW)" },
-  { code: "USYD", thai: "ชัญญา ลิ้มสถิรานันท์",   name: "Chanya Limsathiranan", role: "President, Sydney University Thai Society (SU Thai)" },
-  { code: "UTS",  thai: "นรภัทร กิตติวิเศษ",      name: "Norapat Kittivises",   role: "President, UTS Thai Society (UTS Thai)" },
+  { code: "MQ",   thai: "รอประกาศ", name: "To be announced", role: "President, Macquarie University Thai Society (MQ Thai)" },
+  { code: "UNSW", thai: "รอประกาศ", name: "To be announced", role: "President, Thai Students Society of UNSW (TSS UNSW)" },
+  { code: "USYD", thai: "รอประกาศ", name: "To be announced", role: "President, Sydney University Thai Society (SU Thai)" },
+  { code: "UTS",  thai: "รอประกาศ", name: "To be announced", role: "President, UTS Thai Society (UTS Thai)" },
 ];
 
 /*

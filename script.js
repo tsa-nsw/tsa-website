@@ -101,7 +101,7 @@ function memberCard(m, variant, i) {
       : `<p class="member-role">${esc(m.role)}</p>`;
   return `
     <li class="member member-${variant}">
-      <p class="member-thai" lang="th">${esc(m.thai)}</p>
+      ${m.thai ? `<p class="member-thai" lang="th">${esc(m.thai)}</p>` : ""}
       <h3 class="member-name">${esc(m.name)}</h3>
       ${badge}
     </li>`;
@@ -115,7 +115,7 @@ function renderCommittee() {
   $("reps-list").innerHTML = UNI_REPS.map((m) => `
     <li class="member member-rep">
       <p class="code-badge">${esc(m.code)}</p>
-      <p class="member-thai" lang="th">${esc(m.thai)}</p>
+      ${m.thai ? `<p class="member-thai" lang="th">${esc(m.thai)}</p>` : ""}
       <h3 class="member-name">${esc(m.name)}</h3>
       <p class="member-role">${esc(m.role)}</p>
     </li>`).join("");

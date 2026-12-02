@@ -55,7 +55,7 @@ const EXECUTIVES = [
   { thai: "นรภัทร กิตติวิเศษ",          name: "Norapat Kittivises",        role: "President of TSA NSW" },
   { thai: "ณภัทร ยงศิริชัยสกุล",         name: "Napat Yongsirichaisakul",   role: "Vice-President (Student Experience)" },
   { thai: "จิรวรรณ ศิริขันธ์ เพเดอร์เซน",  name: "Jirawan Sirikhan Pedersen", role: "Vice-President (Internal Operations)" },
-  { thai: "รอประกาศ",                   name: "Pattranit Kovitchindachai", role: "Vice-President (Academic & Career)" },
+  { thai: "ภัทรานิษฐ์ โกวิทจินดาชัย",       name: "Pattranit Kovitchindachai", role: "Vice-President (Academic & Career)" },
 ];
 
 const WORKING_GROUP = [

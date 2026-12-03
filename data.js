@@ -64,7 +64,7 @@ const WORKING_GROUP = [
   { thai: "รอประกาศ",                   name: "To be announced",          role: "Financial Director" },
   { thai: "รอประกาศ",                   name: "To be announced",          role: "Legal Director" },
   { thai: "รอประกาศ",                   name: "To be announced",          role: "Event Director" },
-  { thai: "รอประกาศ",                   name: "To be announced",          role: "Academic Director" },
+  { thai: "กรพินธุ์ จารุกุลวนิช",          name: "Korapin Jarukulwanich",     role: "Academic Director" },
   { thai: "สราญ วงศาริยวานิช",           name: "Saran Wongsariyawanich",    role: "Marketing Director" },
   { thai: "รอประกาศ",                   name: "To be announced",          role: "Communication Director" },
 ];

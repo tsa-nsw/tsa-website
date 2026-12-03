@@ -59,7 +59,7 @@ const EXECUTIVES = [
 ];
 
 const WORKING_GROUP = [
-  { thai: "รอประกาศ",                   name: "To be announced",          role: "General Secretary" },
+  { thai: "เหมิศา ปิ่นเวหาส์",            name: "Hemisa Pinweha",            role: "General Secretary" },
   { thai: "นันท์ณภัส ชลเกตุ",             name: "Nannaphat Jalaketu",        role: "External Relations Director" },
   { thai: "รอประกาศ",                   name: "To be announced",          role: "Financial Director" },
   { thai: "รอประกาศ",                   name: "To be announced",          role: "Legal Director" },

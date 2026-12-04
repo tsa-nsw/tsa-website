@@ -71,7 +71,7 @@ const WORKING_GROUP = [
 
 const UNI_REPS = [
   { code: "MQ",   thai: "ธนโชติ อิ่มแสง", name: "Tanachote Imseang", role: "President, Macquarie University Thai Society (MQ Thai)" },
-  { code: "UNSW", thai: "รอประกาศ", name: "To be announced", role: "President, Thai Students Society of UNSW (TSS UNSW)" },
+  { code: "UNSW", thai: "อรากร จิวะสันติการ", name: "Arakorn Jivasantikarn", role: "President, Thai Students Society of UNSW (TSS UNSW)" },
   { code: "USYD", thai: "รอประกาศ", name: "To be announced", role: "President, Sydney University Thai Society (SU Thai)" },
   { code: "UTS",  thai: "พิชาภพ มัลลานู", name: "Pichapob Mallanoo", role: "President, UTS Thai Society (UTS Thai)" },
 ];
